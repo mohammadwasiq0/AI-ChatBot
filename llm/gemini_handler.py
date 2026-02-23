@@ -33,7 +33,7 @@ def generate_response(prompt: str) -> str:
         response = client.generate_completion(
             prompt=prompt,
             temperature=0.5,
-            max_tokens=100
+            max_tokens=1000
         )
 
         return response["choices"][0]["message"]["content"]
@@ -41,3 +41,4 @@ def generate_response(prompt: str) -> str:
     except Exception as e:
         logger.error(f"Euriai Error: {str(e)}")
         return f"Error: {str(e)}"
+
